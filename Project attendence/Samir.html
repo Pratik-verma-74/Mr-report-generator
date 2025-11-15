@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Samir — MR Ultra Professional Report (v2.0)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-dark-0:#0b1020; --bg-dark-1:#061226; --neon-blue:#0A84FF; --neon-purple:#B026FF;
+    --accent-teal:#00D4B0; --label-orange:#FF8C00; --muted:#B6B6B6;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:'Poppins',sans-serif; -webkit-font-smoothing:antialiased;
+    background: linear-gradient(135deg,var(--bg-dark-0),#021428);
+    color: #e6f7ff;
+    padding:24px;
+  }
+
+  .wrap{max-width:1200px;margin:0 auto; display:grid; gap:18px; grid-template-columns: 1fr; }
+
+  /* header area */
+  header.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{
+    display:flex;flex-direction:column;
+  }
+  .brand h1{margin:0;font-size:22px;color:var(--neon-blue);font-weight:700;letter-spacing:0.3px;text-shadow:0 0 10px rgba(10,132,255,0.12)}
+  .brand p{margin:2px 0 0 0;color:var(--muted);font-size:13px}
+
+  .mr-badge{
+    display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;
+    background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04);
+  }
+  .mr-badge .name{font-weight:700;color:#fff}
+  .mr-badge small{display:block;color:var(--muted);font-size:12px}
+
+  .top-controls{display:flex;gap:10px;align-items:center}
+
+  /* grid layout */
+  .grid{display:grid;grid-template-columns: 1fr 420px; gap:18px}
+  @media(max-width:980px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+    border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,0.04);
+  }
+
+  label{display:block;font-size:13px;color:var(--neon-blue);margin-bottom:6px;font-weight:600}
+  .muted{color:var(--muted);font-size:13px;margin-bottom:8px}
+
+  input[type=text], input[type=date], input[type=number], textarea, select{
+    width:100%; padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.45); color:#fff; font-size:14px;
+  }
+  textarea{min-height:90px;resize:vertical}
+
+  .row{display:flex;gap:10px}
+  .row .col{flex:1}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+  .btn.primary{background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple));color:#04111b;box-shadow:0 6px 30px rgba(10,132,255,0.08)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#e6f7ff}
+  .btn.success{background:var(--accent-teal);color:#062a15}
+
+  /* medicines UI */
+  .med-list{display:flex;flex-direction:column;gap:10px}
+  .med-row{display:flex;gap:8px;align-items:center}
+  .med-row input{flex:1}
+  .med-row .remove{background:#ff4d6d;color:#fff;padding:8px;border-radius:8px;border:none}
+
+  /* camera & photos */
+  video#videoFeed{width:100%;height:220px;border-radius:12px;object-fit:cover;background:#000}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .thumb{position:relative}
+  .thumb img{width:160px;height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.04)}
+  .thumb button{position:absolute;top:-8px;right:-8px;background:#ff4d6d;color:#fff;border-radius:16px;border:none;padding:4px;cursor:pointer}
+
+  /* preview panel */
+  .preview{padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.12));border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+  .preview h4{margin:0;color:var(--neon-blue)}
+  .preview .meta{color:var(--muted);font-size:13px}
+  .preview .label{color:var(--label-orange);font-weight:700;font-size:13px;margin-top:8px}
+  .preview .value{color:#fff;font-weight:600}
+
+  /* footer small */
+  footer small{color:var(--muted);display:block;margin-top:12px;text-align:center}
+
+  /* light mode */
+  .light body, .light { /* this class applied on documentElement to enable light mode via JS */ --is-light: 1; }
+  .light body {
+    background: linear-gradient(135deg,#f7fafc,#e6f0ff);
+    color:#0b1724;
+  }
+  .light .card{ background: rgba(255,255,255,0.9); color:#0b1724; border:1px solid rgba(10,20,40,0.04) }
+  .light input, .light textarea { background:#fff; color:#0b1724; border:1px solid rgba(10,20,40,0.06) }
+  .light .mr-badge{ background: rgba(10,132,255,0.06); border:1px solid rgba(10,132,255,0.15) }
+  .light .preview .value{ color:#0b1724 }
+  .light .preview .label{ color: #ff8c00 }
+  .light .btn.primary{ color:#04111b }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="brand">
+      <h1>MR Daily Visit Report</h1>
+      <p>Wolter Pharmaceutical Pvt. Ltd.</p>
+    </div>
+
+    <div class="top-controls">
+      <div class="mr-badge" title="MR info">
+        <div>
+          <div style="font-size:13px;color:#00eaff;font-weight:700" id="badgeMrName">—</div>
+          <small id="badgeCity">—</small>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn ghost" id="themeToggle">Toggle Light</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GRID -->
+  <main class="grid">
+    <!-- LEFT: Form -->
+    <section>
+      <div class="card">
+        <h2>Basic Details</h2>
+
+        <label>MR Name</label>
+        <input type="text" id="mrName" placeholder="Samir (your name)">
+
+        <div style="display:flex;gap:8px">
+          <div style="flex:1">
+            <label>Date</label>
+            <input type="date" id="dateField">
+          </div>
+          <div style="width:140px">
+            <label>KM Travelled</label>
+            <input type="number" id="kmField" placeholder="km">
+          </div>
+        </div>
+
+        <label>Area / Field</label>
+        <input type="text" id="areaField" placeholder="eg. Patna Market">
+
+        <label>Doctor Name</label>
+        <!-- autosuggest datalist -->
+        <input list="doctors" id="doctorField" placeholder="Doctor name">
+        <datalist id="doctors"></datalist>
+
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn primary" id="getLocationBtn">Get Location</button>
+          <button class="btn ghost" id="clearLocationBtn">Clear Location</button>
+        </div>
+
+        <p class="muted">Location: <span id="locText">Not captured</span></p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Medicine Orders</h2>
+        <div class="med-list" id="medList"></div>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button class="btn primary" id="addMedBtn">+ Add Medicine</button>
+          <button class="btn ghost" id="clearMedsBtn">Clear All</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Notes</h2>
+        <textarea id="notesField" placeholder="Short notes about visit, prescription, remarks..."></textarea>
+      </div>
+
+      <div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+        <h2>Live Photo / Proof</h2>
+        <video id="videoFeed" autoplay playsinline muted></video>
+
+        <div style="display:flex;gap:8px">
+          <button class="btn primary" id="startCam">Start Camera</button>
+          <button class="btn success" id="captureBtn">Capture</button>
+          <button class="btn ghost" id="stopCam">Stop</button>
+          <button class="btn ghost" id="uploadBtn">Upload</button>
+        </div>
+
+        <div class="thumbs" id="thumbs"></div>
+        <p class="muted">Max 4 photos. Click X to remove.</p>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn primary" id="genPdfBtn">Generate PDF</button>
+        <button class="btn success" id="genAndShareBtn">Generate & Open WhatsApp</button>
+        <button class="btn ghost" id="openMsgBtn">Open WhatsApp Message</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: Preview -->
+    <aside>
+      <div class="card preview" id="previewCard">
+        <h4>Preview (will be in PDF)</h4>
+        <div style="height:12px"></div>
+
+        <div id="previewContent">
+          <!-- dynamic preview filled by JS -->
+        </div>
+
+        <div style="height:8px"></div>
+        <div style="border-top:1px dashed rgba(255,255,255,0.04);padding-top:8px;margin-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <small style="color:var(--muted)">Generated by</small>
+            <small style="color:var(--accent-teal)">Developed by Pratik Verma</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer><small style="color:var(--muted)">© Wolter Pharmaceutical Pvt. Ltd.</small></footer>
+</div>
+
+<!-- libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+(function(){
+  // ---------- CONFIG / SAMPLE DATA ----------
+  const doctorSuggestions = [
+    "Dr. Shiringi shivam",
+    "Dr. A. K. Singh",
+    "Dr. Anita Ghosh",
+    "Dr. Manish Sharma",
+    "Dr. Seema Verma",
+    "Dr. Pankaj Gupta"
+  ];
+
+  // ---------- ELEMENTS ----------
+  const mrNameEl = document.getElementById('mrName');
+  const badgeMrName = document.getElementById('badgeMrName');
+  const badgeCity = document.getElementById('badgeCity');
+  const dateEl = document.getElementById('dateField');
+  const areaEl = document.getElementById('areaField');
+  const doctorEl = document.getElementById('doctorField');
+  const doctorsDatalist = document.getElementById('doctors');
+  const kmEl = document.getElementById('kmField');
+  const locText = document.getElementById('locText');
+  const getLocationBtn = document.getElementById('getLocationBtn');
+  const clearLocationBtn = document.getElementById('clearLocationBtn');
+  const medList = document.getElementById('medList');
+  const addMedBtn = document.getElementById('addMedBtn');
+  const clearMedsBtn = document.getElementById('clearMedsBtn');
+  const notesEl = document.getElementById('notesField');
+  const video = document.getElementById('videoFeed');
+  const startCamBtn = document.getElementById('startCam');
+  const stopCamBtn = document.getElementById('stopCam');
+  const captureBtn = document.getElementById('captureBtn');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const thumbs = document.getElementById('thumbs');
+  const genPdfBtn = document.getElementById('genPdfBtn');
+  const genAndShareBtn = document.getElementById('genAndShareBtn');
+  const openMsgBtn = document.getElementById('openMsgBtn');
+  const previewContent = document.getElementById('previewContent');
+  const themeToggle = document.getElementById('themeToggle');
+
+  // ---------- STATE ----------
+  let meds = []; // {name, qty}
+  let photos = []; // dataUrl
+  let stream = null;
+  let locationObj = null;
+  let maxPhotos = 4;
+
+  // ---------- INIT ----------
+  function init(){
+    // populate doctor datalist
+    doctorSuggestions.forEach(d => {
+      const opt = document.createElement('option'); opt.value = d; doctorsDatalist.appendChild(opt);
+    });
+
+    // default date
+    dateEl.value = new Date().toISOString().slice(0,10);
+
+    // load saved (if any)
+    loadFromLocal();
+
+    // render UI
+    renderMedList();
+    renderThumbs();
+    renderPreview();
+
+    // set badge
+    badgeMrName.innerText = mrNameEl.value || '—';
+    badgeCity.innerText = 'MR';
+  }
+
+  // ---------- LOCAL STORAGE ----------
+  function saveToLocal(){
+    const obj = {
+      mrName: mrNameEl.value,
+      date: dateEl.value,
+      area: areaEl.value,
+      doctor: doctorEl.value,
+      km: kmEl.value,
+      meds,
+      notes: notesEl.value,
+      photos,
+      location: locationObj
+    };
+    localStorage.setItem('mr_report_v2', JSON.stringify(obj));
+  }
+  function loadFromLocal(){
+    try {
+      const raw = localStorage.getItem('mr_report_v2'); if(!raw) return;
+      const obj = JSON.parse(raw);
+      mrNameEl.value = obj.mrName || mrNameEl.value;
+      dateEl.value = obj.date || dateEl.value;
+      areaEl.value = obj.area || '';
+      doctorEl.value = obj.doctor || '';
+      kmEl.value = obj.km || '';
+      meds = obj.meds || [];
+      notesEl.value = obj.notes || '';
+      photos = obj.photos || [];
+      locationObj = obj.location || null;
+      if(locationObj) locText.innerText = locationObj.lat + ', ' + locationObj.lon;
+    } catch(e){ console.error(e) }
+  }
+
+  // ---------- MEDS ----------
+  function renderMedList(){
+    medList.innerHTML = '';
+    if(meds.length === 0){
+      // show one empty row
+      meds = [{name:'', qty:''}];
+    }
+    meds.forEach((m, i) => {
+      const row = document.createElement('div'); row.className='med-row';
+      const name = document.createElement('input'); name.type='text'; name.placeholder='Medicine name'; name.value = m.name;
+      const qty = document.createElement('input'); qty.type='number'; qty.placeholder='Qty'; qty.value = m.qty;
+      const rem = document.createElement('button'); rem.className='remove'; rem.innerText='Remove';
+      name.oninput = ()=> { meds[i].name = name.value; saveToLocal(); renderPreview(); };
+      qty.oninput = ()=> { meds[i].qty = qty.value; saveToLocal(); renderPreview(); };
+      rem.onclick = ()=> { meds.splice(i,1); renderMedList(); saveToLocal(); renderPreview(); };
+      row.appendChild(name); row.appendChild(qty); row.appendChild(rem);
+      medList.appendChild(row);
+    });
+  }
+
+  addMedBtn.addEventListener('click', ()=>{
+    meds.push({name:'', qty:''});
+    renderMedList();
+  });
+
+  clearMedsBtn.addEventListener('click', ()=>{
+    meds = [];
+    renderMedList();
+    saveToLocal();
+    renderPreview();
+  });
+
+  // ---------- CAMERA ----------
+  startCamBtn.addEventListener('click', async ()=> {
+    if(!navigator.mediaDevices?.getUserMedia){ alert('Camera not supported'); return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false});
+      video.srcObject = stream;
+    } catch(e){ console.error(e); alert('Camera access error'); }
+  });
+
+  stopCamBtn.addEventListener('click', ()=> {
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); stream = null; video.srcObject = null; }
+  });
+
+  captureBtn.addEventListener('click', ()=>{
+    if(!stream){ alert('Start camera first'); return; }
+    if(photos.length >= maxPhotos){ alert('Max photos reached'); return; }
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 900;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(video, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', 0.9);
+    photos.push(url); renderThumbs(); saveToLocal(); renderPreview();
+  });
+
+  uploadBtn.addEventListener('click', ()=>{
+    const ip = document.createElement('input'); ip.type='file'; ip.accept='image/*'; ip.multiple = true;
+    ip.onchange = (e)=>{
+      const files = Array.from(e.target.files || []);
+      files.forEach(f=>{
+        if(photos.length >= maxPhotos) return;
+        const reader = new FileReader();
+        reader.onload = (ev)=> { photos.push(ev.target.result); renderThumbs(); saveToLocal(); renderPreview(); };
+        reader.readAsDataURL(f);
+      });
+    };
+    ip.click();
+  });
+
+  function renderThumbs(){
+    thumbs.innerHTML = '';
+    photos.forEach((p, i)=>{
+      const d = document.createElement('div'); d.className='thumb';
+      const img = document.createElement('img'); img.src = p;
+      const btn = document.createElement('button'); btn.innerText='x'; btn.onclick = ()=> { photos.splice(i,1); renderThumbs(); saveToLocal(); renderPreview(); };
+      d.appendChild(img); d.appendChild(btn); thumbs.appendChild(d);
+    });
+  }
+
+  // ---------- LOCATION ----------
+  getLocationBtn.addEventListener('click', ()=>{
+    if(!navigator.geolocation){ alert('Geolocation not supported'); return; }
+    navigator.geolocation.getCurrentPosition(pos=>{
+      locationObj = {lat: pos.coords.latitude.toFixed(6), lon: pos.coords.longitude.toFixed(6)};
+      locText.innerText = `${locationObj.lat}, ${locationObj.lon}`;
+      saveToLocal();
+      renderPreview();
+    }, err=>{ alert('Unable to get location'); console.error(err); });
+  });
+  clearLocationBtn.addEventListener('click', ()=>{ locationObj = null; locText.innerText = 'Not captured'; saveToLocal(); renderPreview(); });
+
+  // ---------- PREVIEW ----------
+  function renderPreview(){
+    // colors per request: Blue heading, Orange labels, White data, Small info light gray, Footer teal
+    const heading = `<div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:16px;color:${getCssVar('--neon-blue')};font-weight:700">MR DAILY VISIT REPORT</div>
+           <div style="font-size:12px;color:${getCssVar('--muted')}">Date: ${escapeHtml(dateEl.value || '')}</div></div>
+      <div style="text-align:right"><div style="font-weight:700;color:#fff">${escapeHtml(mrNameEl.value||'')}</div><div style="font-size:12px;color:${getCssVar('--muted')}">${escapeHtml(areaEl.value||'')}</div></div>
+    </div>`;
+
+    // doctor / km
+    let doctorBlock = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <div><div class="label" style="color:${getCssVar('--label-orange')}">Doctor</div><div class="value" style="color:#fff">${escapeHtml(doctorEl.value||'-')}</div></div>
+        <div><div class="label" style="color:${getCssVar('--label-orange')}">KM Travelled</div><div class="value" style="color:#fff">${escapeHtml(kmEl.value||'-')} KM</div></div>
+      </div>`;
+
+    // Orders
+    let ordersHtml = `<div style="margin-top:10px"><div class="label" style="color:${getCssVar('--label-orange')}">Orders</div>`;
+    if(meds.filter(m=>m.name && m.name.trim()).length){
+      ordersHtml += `<table style="width:100%;margin-top:8px;border-collapse:collapse"><thead><tr><th style="text-align:left;font-weight:700">Medicine</th><th style="text-align:left;font-weight:700">Qty</th></tr></thead><tbody>`;
+      meds.filter(m=>m.name && m.name.trim()).forEach(m=> {
+        ordersHtml += `<tr><td style="padding:6px 0;color:#fff">${escapeHtml(m.name)}</td><td style="padding:6px 0;color:#fff">${escapeHtml(m.qty||'1')}</td></tr>`;
+      });
+      ordersHtml += `</tbody></table>`;
+    } else {
+      ordersHtml += `<div style="color:#fff;margin-top:6px">-</div>`;
+    }
+    ordersHtml += `</div>`;
+
+    // Notes
+    const notesHtml = `<div style="margin-top:10px"><div class="label" style="color:${getCssVar('--label-orange')}">Notes</div>
+      <div style="color:#fff;white-space:pre-wrap;margin-top:6px">${escapeHtml(notesEl.value||'-')}</div></div>`;
+
+    // Location
+    const locHtml = locationObj ? `<div style="margin-top:8px"><div style="font-size:12px;color:${getCssVar('--label-orange')}">Location</div><div style="font-weight:700;color:#fff">${escapeHtml(locationObj.lat)}, ${escapeHtml(locationObj.lon)}</div></div>` : '';
+
+    // Photos
+    let photosHtml = '';
+    if(photos.length){
+      photosHtml = `<div style="margin-top:10px"><div style="font-size:12px;color:${getCssVar('--label-orange')}">Photos</div><div style="display:flex;gap:8px;margin-top:6px">`;
+      photos.forEach(p => photosHtml += `<img src="${p}" style="width:120px;height:90px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,0.04)"/>`);
+      photosHtml += `</div></div>`;
+    }
+
+    // signature placeholder + footer
+    const footerHtml = `<div style="margin-top:12px;border-top:1px dashed rgba(255,255,255,0.04);padding-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:12px;color:${getCssVar('--muted')}">Wolter </div>
+      <div style="color:${getCssVar('--accent-teal')};font-weight:700">Pharmaceutical Pvt. Ltd.</div>
+    </div>`;
+
+    previewContent.innerHTML = heading + doctorBlock + ordersHtml + notesHtml + locHtml + photosHtml + footerHtml;
+    // update badge
+    badgeMrName.innerText = mrNameEl.value || '—';
+  }
+
+  // helper
+  function getCssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name) || '--';
+  }
+  function escapeHtml(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // wire inputs to save/preview
+  [mrNameEl, dateEl, areaEl, doctorEl, kmEl, notesEl].forEach(el=> el.addEventListener('input', ()=>{ saveToLocal(); renderPreview(); }));
+
+  // initial meds load
+  init();
+
+// ---------- PDF GENERATION (text + images + watermark) ----------
+function generatePDF(asAutoOpen = false) {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
+  const pageW = pdf.internal.pageSize.getWidth();
+  const pageH = pdf.internal.pageSize.getHeight();
+  const margin = 40;
+  let y = margin;
+
+  // Watermark function
+  function addWatermark() {
+      try {
+          pdf.setTextColor(200, 200, 200); // light gray
+          pdf.setFontSize(50);
+          const gs = pdf.GState ? new pdf.GState({ opacity: 0.08 }) : null;
+          if (gs) pdf.setGState(gs);
+
+          pdf.saveGraphicsState && pdf.saveGraphicsState();
+          pdf.rotate(-30, { origin: [pageW / 2, pageH / 2] });
+          pdf.text("Wolter Pharmaceutical Pvt. Ltd.", pageW / 2 - 170, pageH / 2);
+          pdf.restoreGraphicsState && pdf.restoreGraphicsState();
+
+          // Reset color & font size
+          pdf.setTextColor(255, 255, 255);
+          pdf.setFontSize(12);
+      } catch (e) {
+          console.warn("Watermark failed: ", e);
+      }
+  }
+
+  // add watermark on first page
+  addWatermark();
+
+  // Header
+  pdf.setFont("helvetica","bold");
+  pdf.setFontSize(18);
+  pdf.setTextColor(10,132,255); // blue heading
+  pdf.text("MR DAILY VISIT REPORT", margin, y);
+  y += 26;
+
+  pdf.setFont("helvetica","normal");
+  pdf.setFontSize(11);
+  pdf.setTextColor(80);
+  pdf.text(`Date: ${dateEl.value || ''}`, margin, y);
+  pdf.text(`MR: ${mrNameEl.value || ''}`, pageW - margin - pdf.getTextWidth(`MR: ${mrNameEl.value||''}`), y);
+  y += 18;
+  pdf.setTextColor(80);
+  pdf.text(`Area: ${areaEl.value||''}`, margin, y);
+  pdf.text(`Doctor: ${doctorEl.value||''}`, pageW - margin - pdf.getTextWidth(`Doctor: ${doctorEl.value||''}`), y);
+  y += 22;
+
+  // KM and location
+  pdf.setTextColor(255,140,0);
+  pdf.setFontSize(12);
+  pdf.text(`KM Travelled: ${kmEl.value || '-'}`, margin, y);
+  pdf.setFontSize(11);
+  pdf.setTextColor(60);
+  y += 18;
+  if(locationObj){
+    pdf.text(`Location: ${locationObj.lat}, ${locationObj.lon}`, margin, y); y+=18;
+  }
+
+  // Orders: table like
+  y += 6;
+  pdf.setFontSize(13);
+  pdf.setTextColor(255,140,0);
+  pdf.text("Orders:", margin, y);
+  y += 16;
+  pdf.setFont("helvetica","normal");
+  pdf.setTextColor(0,0,0);
+  // draw header row
+  const col1x = margin;
+  const col2x = pageW - margin - 80;
+  pdf.setFontSize(11);
+  pdf.setTextColor(50);
+  pdf.text("Medicine", col1x, y);
+  pdf.text("Qty", col2x, y);
+  y += 10;
+  pdf.setDrawColor(220);
+  pdf.line(margin, y, pageW - margin, y);
+  y += 8;
+  pdf.setTextColor(0,0,0);
+  (meds.filter(m=>m.name && m.name.trim()).length ? meds.filter(m=>m.name && m.name.trim()) : [{name:'-', qty:'-'}]).forEach(m=>{
+    pdf.text(String(m.name), col1x, y);
+    pdf.text(String(m.qty || '1'), col2x, y);
+    y += 16;
+    if(y > pageH - 150){ pdf.addPage(); y = margin; addWatermark(); }
+  });
+
+  // Notes
+  y += 6;
+  pdf.setTextColor(11,18,32);
+  pdf.text("Notes:", margin, y); y += 14;
+  pdf.setTextColor(0,0,0);
+  const notesLines = pdf.splitTextToSize(notesEl.value || '-', pageW - margin*2);
+  pdf.text(notesLines, margin, y);
+  y += notesLines.length * 12 + 12;
+
+  // Photos
+  if(photos.length){
+    pdf.setTextColor(255,140,0);
+    pdf.text("Visited Photos:", margin, y); y += 10;
+    for(let p of photos){
+      // convert large images to smaller for pdf
+      try {
+        const imgProps = pdf.getImageProperties(p);
+        const maxW = 180;
+        const ratio = maxW / imgProps.width;
+        const h = imgProps.height * ratio;
+        if(y + h > pageH - 80){
+          pdf.addPage(); y = margin; addWatermark();
+        }
+        pdf.addImage(p, 'JPEG', margin, y, maxW, h);
+        y += h + 8;
+      } catch(e){
+        console.warn('image add error', e);
+      }
+    }
+  }
+
+  // Signature placeholder
+  if(y > pageH - 120){ pdf.addPage(); y = margin; addWatermark(); }
+  y += 20;
+  pdf.setDrawColor(200);
+  pdf.line(margin, y+36, margin + 220, y+36);
+  pdf.setFontSize(11);
+  pdf.setTextColor(100);
+  pdf.text("Signature", margin, y+48);
+
+  // Footer Developed by
+  pdf.setFontSize(10);
+  pdf.setTextColor(0,150,130);
+  pdf.text("Developed by Pratik Verma", margin, pageH - 30);
+
+  // save
+  const filename = `DVR_${(mrNameEl.value || 'MR').replace(/\s+/g,'_')}_${dateEl.value || new Date().toISOString().slice(0,10)}.pdf`;
+  if(asAutoOpen){
+    // save then open whatsapp separately
+    pdf.save(filename);
+    return filename;
+  } else {
+    pdf.save(filename);
+    return filename;
+  }
+}
+
+  // ---------- WhatsApp message ----------
+  function openWhatsAppMessage(){
+    const orders = meds.filter(m=>m.name && m.name.trim()).map(m=>`${m.name}×${m.qty||1}`).join('; ');
+    const imagesText = photos.length ? `Photos:${photos.length}` : '';
+    const loc = locationObj ? `Location:${locationObj.lat},${locationObj.lon}` : '';
+    const msg = `MR:${mrNameEl.value}%0ADate:${dateEl.value}%0AArea:${areaEl.value}%0ADoctor:${doctorEl.value}%0AOrders:${orders}%0AKM:${kmEl.value}%0A${loc}%0ANotes:${notesEl.value}%0A${imagesText}`;
+    window.open(`https://web.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // ---------- EVENTS ----------
+  genPdfBtn.addEventListener('click', ()=> generatePDF());
+  genAndShareBtn.addEventListener('click', async ()=>{
+    const fn = await generatePDF(true);
+    openWhatsAppMessage();
+    alert('PDF saved as '+fn+' — attach it in WhatsApp Web chat.');
+  });
+  openMsgBtn.addEventListener('click', openWhatsAppMessage);
+
+  // update preview frequently
+  setInterval(()=>{ renderPreview(); saveToLocal(); }, 700);
+
+  // theme toggle
+  let light = false;
+  themeToggle.addEventListener('click', ()=>{
+    light = !light;
+    if(light){ document.documentElement.classList.add('light'); themeToggle.innerText = 'Toggle Dark'; }
+    else { document.documentElement.classList.remove('light'); themeToggle.innerText = 'Toggle Light'; }
+  });
+
+  // helper escape for safety
+  window.escapeHtml = escapeHtml;
+
+  // expose some functions for quick use in console/testing
+  window.generatePDF = generatePDF;
+  window.openWhatsAppMessage = openWhatsAppMessage;
+
+})(); // end IIFE
+</script>
+</body>
+</html>
